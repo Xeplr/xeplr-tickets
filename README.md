@@ -22,6 +22,8 @@ npm install @xeplr/tickets
 
 Peers the app already has: `@xeplr/actions`, `@xeplr/base-apis` 3.3.1+, `@xeplr/db`, `@xeplr/factory`, `@xeplr/ui-factory`, `@xeplr/workflow-engine` 5.13+, `express`.
 
+To send the emails, the app also needs `nodemailer`, `@xeplr/utils`' optional peer. Without it every email waits, retried, with the reason on the notice.
+
 The screens are [`@xeplr/ui-tickets`](https://www.npmjs.com/package/@xeplr/ui-tickets).
 
 ## Use

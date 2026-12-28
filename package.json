@@ -55,6 +55,7 @@
     "@xeplr/workflow-engine": "^5.13.0",
     "express": "^5.3.0",
     "knex": "^3.3.0",
+    "nodemailer": "^10.6.11",
     "pg": "^8.23.1"
   }
 }
