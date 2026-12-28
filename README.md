@@ -20,7 +20,7 @@ It is built on parts the app already runs:
 npm install @xeplr/tickets
 ```
 
-Peers the app already has: `@xeplr/actions`, `@xeplr/base-apis` 3.3.1+, `@xeplr/db`, `@xeplr/factory`, `@xeplr/ui-factory`, `@xeplr/workflow-engine` 5.13+, `express`.
+Peers the app already has: `@xeplr/actions`, `@xeplr/base-apis` 3.3.2+, `@xeplr/db`, `@xeplr/factory`, `@xeplr/ui-factory`, `@xeplr/workflow-engine` 5.13+, `express`.
 
 To send the emails, the app also needs `nodemailer`, `@xeplr/utils`' optional peer. Without it every email waits, retried, with the reason on the notice.
 

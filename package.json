@@ -38,7 +38,7 @@
   },
   "peerDependencies": {
     "@xeplr/actions": "^2.30.0",
-    "@xeplr/base-apis": "^3.3.1",
+    "@xeplr/base-apis": "^3.3.2",
     "@xeplr/db": "^1.2.0",
     "@xeplr/factory": "^3.11.0",
     "@xeplr/ui-factory": "^1.50.0",
@@ -48,7 +48,7 @@
   "devDependencies": {
     "@xeplr/actions": "^2.36.0",
     "@xeplr/auth": "^1.14.2",
-    "@xeplr/base-apis": "3.3.1",
+    "@xeplr/base-apis": "3.3.2",
     "@xeplr/db": "^1.2.1",
     "@xeplr/factory": "^3.11.1",
     "@xeplr/ui-factory": "^1.51.4",
