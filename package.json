@@ -1,0 +1,61 @@
+{
+  "name": "@xeplr/tickets",
+  "version": "0.0.0",
+  "description": "Tickets for xeplr apps — any kind of request (a new database, a customer's problem, access to an app) registered in code: its own form and table, the team that handles it, approval first when needed, a conversation, and an email at every step; on the workflow engine's cases and tasks",
+  "main": "index.js",
+  "files": [
+    "index.js",
+    "lib/",
+    "migrations/",
+    "migrations-auth/",
+    "testing/"
+  ],
+  "scripts": {
+    "test": "node --test --test-concurrency=1 test/*.test.js"
+  },
+  "keywords": [
+    "tickets",
+    "helpdesk",
+    "requests",
+    "approvals",
+    "workflow",
+    "xeplr"
+  ],
+  "author": "xeplr",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Xeplr/xeplr-tickets"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@xeplr/utils": "^2.4.0"
+  },
+  "peerDependencies": {
+    "@xeplr/actions": "^2.30.0",
+    "@xeplr/base-apis": "^3.3.2",
+    "@xeplr/db": "^1.2.0",
+    "@xeplr/factory": "^3.11.0",
+    "@xeplr/ui-factory": "^1.50.0",
+    "@xeplr/workflow-engine": "^5.13.0",
+    "express": "^4.0.0 || ^5.0.0"
+  },
+  "devDependencies": {
+    "@xeplr/actions": "^2.36.0",
+    "@xeplr/auth": "^1.14.2",
+    "@xeplr/base-apis": "3.3.2",
+    "@xeplr/db": "^1.2.1",
+    "@xeplr/factory": "^3.11.1",
+    "@xeplr/ui-factory": "^1.51.4",
+    "@xeplr/workflow-engine": "^5.13.0",
+    "express": "^5.3.0",
+    "knex": "^3.3.0",
+    "nodemailer": "^10.6.11",
+    "pg": "^8.23.1"
+  }
+}
