@@ -1,6 +1,6 @@
 {
   "name": "@xeplr/tickets",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Tickets for xeplr apps — any kind of request (a new database, a customer's problem, access to an app) registered in code: its own form and table, the team that handles it, approval first when needed, a conversation, and an email at every step; on the workflow engine's cases and tasks",
   "main": "index.js",
   "files": [
