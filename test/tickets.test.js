@@ -158,11 +158,14 @@ test('close: the team\'s step answered, the case done, the requester told', asyn
 
 test('the emails: one per step to the requester, each subject carrying the number', async function(t) {
   if (skip) return t.skip(skip);
-  await engine.notices.sweep();
+  var swept = await engine.notices.sweep();
   var number = '[' + db1.number + ']';
   var subjects = smtp.messages.map(subjectOf).filter(function(s) { return s.indexOf(number) === 0; });
+  // When it fails, say what the notices are doing: the quickest way to see why.
+  var notices = await engine.db.conn()('workflow_notices').select('event', 'status', 'attempts', 'lastError', 'nextAttemptAt');
   assert.deepEqual(subjects.map(function(s) { return s.slice(number.length + 1).split(':')[0]; }).sort(),
-    ['Approved', 'Being worked on', 'Closed', 'Reply', 'Waiting for your answer', 'Your ticket is raised'].sort(), subjects.join(' | '));
+    ['Approved', 'Being worked on', 'Closed', 'Reply', 'Waiting for your answer', 'Your ticket is raised'].sort(),
+    JSON.stringify({ subjects: subjects, mails: smtp.messages.length, swept: swept, notices: notices }).slice(0, 3000));
   var waiting = smtp.messages.filter(function(m) { return /Waiting for your answer/.test(subjectOf(m)); })[0];
   assert.match(waiting, /To: asha@example\.com/);
   assert.match(waiting.replace(/=\n/g, ''), /Which server should it be on\?/);
