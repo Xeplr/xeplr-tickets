@@ -225,7 +225,9 @@ test('give it on, to a person or a team; withdraw it, with a reason', async func
 });
 
 test('deliverNotice: mail not set up holds the email; others have nobody; a bad event is said', async function(t) {
-  var deliver = tickets.deliverNotice();
+  // No server needed: the package itself, Postgres or not.
+  var deliverNotice = require('..').deliverNotice;
+  var deliver = deliverNotice();
   var saved = process.env.SMTP_HOST;
   delete process.env.SMTP_HOST;
   delete process.env.EMAIL_PROVIDER;
@@ -234,7 +236,7 @@ test('deliverNotice: mail not set up holds the email; others have nobody; a bad 
   assert.equal((await deliver({ event: 'assigned', to: [{ role: 'DBA' }] })).nobody, true);
   assert.equal((await deliver({ event: 'ticket', to: [], info: { ticketEvent: 'raised', ticket: {} } })).nobody, true);
   assert.equal((await deliver({ event: 'ticket', to: [{ email: 'a@example.com' }], info: { ticketEvent: 'bogus' } })).nobody, true);
-  var passed = await tickets.deliverNotice({ others: function(n) { return { sentTo: ['x:' + n.event] }; } })({ event: 'reminder' });
+  var passed = await deliverNotice({ others: function(n) { return { sentTo: ['x:' + n.event] }; } })({ event: 'reminder' });
   assert.deepEqual(passed, { sentTo: ['x:reminder'] });
 });
 
